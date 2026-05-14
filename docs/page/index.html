@@ -2842,11 +2842,11 @@ print(processor.batch_decode(out, skip_special_tokens=True)[0])
           </h3>
           <p class="demo-pane-intro">
             <span class="i18n" data-lang="en">
-              Qualitative results across two of LLaVA-OneVision-2&rsquo;s downstream capabilities &mdash;
-              referring video segmentation &amp; tracking, and 2D / 3D spatial grounding.
+              Qualitative results across three of LLaVA-OneVision-2&rsquo;s downstream capabilities &mdash;
+              referring video segmentation &amp; tracking, temporal grounding, and 2D / 3D spatial grounding.
             </span>
             <span class="i18n" data-lang="zh">
-              LLaVA-OneVision-2 在两类下游能力上的定性结果——指称视频分割与跟踪，以及 2D / 3D 空间定位。
+              LLaVA-OneVision-2 在三类下游能力上的定性结果——指称视频分割与跟踪、时序定位，以及 2D / 3D 空间定位。
             </span>
           </p>
 
@@ -2855,6 +2855,10 @@ print(processor.batch_decode(out, skip_special_tokens=True)[0])
               <button type="button" class="demo-tab active" data-demo-tab="video" role="tab" aria-selected="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
                 <span class="i18n" data-lang="en">Video Tracking</span><span class="i18n" data-lang="zh">视频跟踪</span>
+              </button>
+              <button type="button" class="demo-tab" data-demo-tab="temporal" role="tab" aria-selected="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M3 12h3M18 12h3"/></svg>
+                <span class="i18n" data-lang="en">Temporal Grounding</span><span class="i18n" data-lang="zh">时序定位</span>
               </button>
               <button type="button" class="demo-tab" data-demo-tab="spatial" role="tab" aria-selected="false">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8z"/></svg>
@@ -3073,6 +3077,158 @@ print(processor.batch_decode(out, skip_special_tokens=True)[0])
                 </div>
               </div>
 </div>
+
+            <!-- Temporal Grounding pane -->
+            <div class="demo-pane" id="demo-pane-temporal" role="tabpanel">
+              <p class="demo-pane-intro">
+                <span class="i18n" data-lang="en">
+                  Given a natural-language event query, LLaVA-OneVision-2 localizes the relevant time span and exposes the visual evidence used by codec-aligned sampling.
+                </span>
+                <span class="i18n" data-lang="zh">
+                  给定自然语言事件查询，LLaVA-OneVision-2 定位相关时间片段，并展示 codec 对齐采样保留下来的视觉证据。
+                </span>
+              </p>
+
+              <div class="demo-carousel" data-demo-carousel>
+                <button type="button" class="demo-carousel-arrow demo-carousel-arrow-prev" data-demo-prev aria-label="Previous example">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button type="button" class="demo-carousel-arrow demo-carousel-arrow-next" data-demo-next aria-label="Next example">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+                <div class="demo-carousel-viewport">
+                  <div class="demo-carousel-track">
+                    <article class="demo-slide" data-slide="0">
+                      <div class="demo-chat demo-chat-temporal">
+                        <div class="demo-chat-turn demo-chat-turn-user">
+                          <div class="demo-chat-author">
+                            <div class="demo-chat-avatar demo-chat-avatar-user">You</div>
+                            <span class="demo-chat-author-label">demo&nbsp;01</span>
+                          </div>
+                          <div class="demo-chat-bubble demo-chat-bubble-user">
+                            <p class="demo-chat-prompt">
+                              <span class="i18n" data-lang="en">A person turns off the TV and puts down the remote control. Locate this moment in the video.</span>
+                              <span class="i18n" data-lang="zh">一个人关掉电视并放下遥控器。请定位这个动作在视频中的时间片段。</span>
+                            </p>
+                            <div class="demo-chat-rgb demo-chat-rgb-wide">
+                              <video muted loop playsinline preload="metadata" data-role="rgb">
+                                <source src="https://cdn.jsdelivr.net/gh/anxiangsir/ov2_asset@main/demo/codec/timelens/ZJ37U_original_small.mp4" type="video/mp4">
+                              </video>
+                              <span class="demo-chat-vlabel">Original</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="demo-chat-turn demo-chat-turn-model">
+                          <div class="demo-chat-author">
+                            <div class="demo-chat-avatar demo-chat-avatar-model"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c0-3 2-6 6-6 3 0 5 1 8 0l4-3-1 6c0 4-3 7-7 7-3 0-5-1-7-3l-3 4 0-5z"/><circle cx="15" cy="10" r=".7" fill="currentColor"/></svg></div>
+                            <span class="demo-chat-author-label">LLaVA-OneVision-2</span>
+                          </div>
+                          <div class="demo-chat-bubble demo-chat-bubble-model">
+<pre class="demo-chat-code"><span class="t">&lt;temporal_grounding </span><span class="a">query=</span><span class="s">&quot;A person turns off the TV and puts down the remote control&quot;</span> <span class="a">pred=</span><span class="s">&quot;29-31s&quot;</span> <span class="a">gt=</span><span class="s">&quot;29-31s&quot;</span><span class="t">&gt;</span>
+<span class="x">The action is localized around 29-31 seconds.</span>
+<span class="t">&lt;/temporal_grounding&gt;</span></pre>
+                            <div class="demo-chat-rgb demo-chat-rgb-wide demo-chat-evidence">
+                              <video muted loop playsinline preload="metadata" data-role="evidence">
+                                <source src="https://cdn.jsdelivr.net/gh/anxiangsir/ov2_asset@main/demo/codec/timelens/charades_05_ZJ37U_fastcut_dark_gt_slow.mp4" type="video/mp4">
+                              </video>
+                              <span class="demo-chat-vlabel">TimeLens</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="demo-slide" data-slide="1">
+                      <div class="demo-chat demo-chat-temporal">
+                        <div class="demo-chat-turn demo-chat-turn-user">
+                          <div class="demo-chat-author">
+                            <div class="demo-chat-avatar demo-chat-avatar-user">You</div>
+                            <span class="demo-chat-author-label">demo&nbsp;02</span>
+                          </div>
+                          <div class="demo-chat-bubble demo-chat-bubble-user">
+                            <p class="demo-chat-prompt">
+                              <span class="i18n" data-lang="en">The woman pours the lemon pulp from the strainer into the lemon juice. Locate this moment in the video.</span>
+                              <span class="i18n" data-lang="zh">女人把滤网上的柠檬果肉倒入柠檬汁中。请定位这个动作在视频中的时间片段。</span>
+                            </p>
+                            <div class="demo-chat-rgb demo-chat-rgb-wide">
+                              <video muted loop playsinline preload="metadata" data-role="rgb">
+                                <source src="https://cdn.jsdelivr.net/gh/anxiangsir/ov2_asset@main/demo/codec/timelens/v_iS_ms9ajumY_original_small.mp4" type="video/mp4">
+                              </video>
+                              <span class="demo-chat-vlabel">Original</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="demo-chat-turn demo-chat-turn-model">
+                          <div class="demo-chat-author">
+                            <div class="demo-chat-avatar demo-chat-avatar-model"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c0-3 2-6 6-6 3 0 5 1 8 0l4-3-1 6c0 4-3 7-7 7-3 0-5-1-7-3l-3 4 0-5z"/><circle cx="15" cy="10" r=".7" fill="currentColor"/></svg></div>
+                            <span class="demo-chat-author-label">LLaVA-OneVision-2</span>
+                          </div>
+                          <div class="demo-chat-bubble demo-chat-bubble-model">
+<pre class="demo-chat-code"><span class="t">&lt;temporal_grounding </span><span class="a">query=</span><span class="s">&quot;The woman pours the lemon pulp from the strainer into the lemon juice&quot;</span> <span class="a">pred=</span><span class="s">&quot;68-71s&quot;</span> <span class="a">gt=</span><span class="s">&quot;68-71s&quot;</span><span class="t">&gt;</span>
+<span class="x">The action is localized around 68-71 seconds.</span>
+<span class="t">&lt;/temporal_grounding&gt;</span></pre>
+                            <div class="demo-chat-rgb demo-chat-rgb-wide demo-chat-evidence">
+                              <video muted loop playsinline preload="metadata" data-role="evidence">
+                                <source src="https://cdn.jsdelivr.net/gh/anxiangsir/ov2_asset@main/demo/codec/timelens/activitynet_03_v_iS_ms9ajumY_fastcut_dark_gt_slow.mp4" type="video/mp4">
+                              </video>
+                              <span class="demo-chat-vlabel">TimeLens</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="demo-slide" data-slide="2">
+                      <div class="demo-chat demo-chat-temporal">
+                        <div class="demo-chat-turn demo-chat-turn-user">
+                          <div class="demo-chat-author">
+                            <div class="demo-chat-avatar demo-chat-avatar-user">You</div>
+                            <span class="demo-chat-author-label">demo&nbsp;03</span>
+                          </div>
+                          <div class="demo-chat-bubble demo-chat-bubble-user">
+                            <p class="demo-chat-prompt">
+                              <span class="i18n" data-lang="en">A woman throws a blanket onto the ground. Locate this moment in the video.</span>
+                              <span class="i18n" data-lang="zh">一个女人把毯子扔到地上。请定位这个动作在视频中的时间片段。</span>
+                            </p>
+                            <div class="demo-chat-rgb demo-chat-rgb-wide">
+                              <video muted loop playsinline preload="metadata" data-role="rgb">
+                                <source src="https://cdn.jsdelivr.net/gh/anxiangsir/ov2_asset@main/demo/codec/timelens/3MX8V_original_small.mp4" type="video/mp4">
+                              </video>
+                              <span class="demo-chat-vlabel">Original</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="demo-chat-turn demo-chat-turn-model">
+                          <div class="demo-chat-author">
+                            <div class="demo-chat-avatar demo-chat-avatar-model"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c0-3 2-6 6-6 3 0 5 1 8 0l4-3-1 6c0 4-3 7-7 7-3 0-5-1-7-3l-3 4 0-5z"/><circle cx="15" cy="10" r=".7" fill="currentColor"/></svg></div>
+                            <span class="demo-chat-author-label">LLaVA-OneVision-2</span>
+                          </div>
+                          <div class="demo-chat-bubble demo-chat-bubble-model">
+<pre class="demo-chat-code"><span class="t">&lt;temporal_grounding </span><span class="a">query=</span><span class="s">&quot;A woman throws a blanket onto the ground&quot;</span> <span class="a">pred=</span><span class="s">&quot;1-2s&quot;</span> <span class="a">gt=</span><span class="s">&quot;1-2s&quot;</span><span class="t">&gt;</span>
+<span class="x">The action is localized around 1-2 seconds.</span>
+<span class="t">&lt;/temporal_grounding&gt;</span></pre>
+                            <div class="demo-chat-rgb demo-chat-rgb-wide demo-chat-evidence">
+                              <video muted loop playsinline preload="metadata" data-role="evidence">
+                                <source src="https://cdn.jsdelivr.net/gh/anxiangsir/ov2_asset@main/demo/codec/timelens/charades_04_3MX8V_fastcut_dark_gt_slow.mp4" type="video/mp4">
+                              </video>
+                              <span class="demo-chat-vlabel">TimeLens</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+                <div class="demo-carousel-nav">
+                  <div class="demo-carousel-dots">
+                    <button type="button" class="demo-carousel-dot active" data-go="0" aria-label="Go to example 1"></button>
+                    <button type="button" class="demo-carousel-dot" data-go="1" aria-label="Go to example 2"></button>
+                    <button type="button" class="demo-carousel-dot" data-go="2" aria-label="Go to example 3"></button>
+                  </div>
+                  <span class="demo-carousel-counter"><strong>1</strong> / 3</span>
+                </div>
+              </div>
+            </div>
 
             <!-- Spatial Grounding pane -->
             <div class="demo-pane" id="demo-pane-spatial" role="tabpanel">

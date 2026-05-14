@@ -1306,6 +1306,21 @@
         display: block;
         cursor: pointer;
       }
+      .demo-chat-rgb.demo-chat-rgb-wide {
+        max-width: 640px;
+        aspect-ratio: 187 / 70;
+        align-self: stretch;
+      }
+      .demo-chat-rgb.demo-chat-rgb-wide video {
+        object-fit: contain;
+      }
+      .demo-chat-temporal .demo-chat-bubble {
+        max-width: min(760px, calc(100% - 60px));
+      }
+      .demo-chat-evidence {
+        border: 1px solid rgba(13, 148, 136, .24);
+        box-shadow: 0 8px 22px rgba(13, 148, 136, .12);
+      }
       .demo-chat-videos {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1366,6 +1381,7 @@
         .demo-chat-prompt { font-size: .94rem; }
         .demo-chat-videos { gap: .35rem; max-width: 100%; }
         .demo-chat-rgb { max-width: 100%; }
+        .demo-chat-rgb.demo-chat-rgb-wide { aspect-ratio: 16 / 9; }
         .demo-chat-code { font-size: .66rem; padding: .45rem .6rem; }
       }
 

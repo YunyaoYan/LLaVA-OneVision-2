@@ -162,10 +162,23 @@ document.querySelectorAll('.bench-row td:first-child').forEach(function (td) {
       panes.forEach(function (p) {
         p.classList.toggle('active', p.id === 'demo-pane-' + target);
       });
-      if (target !== 'video') {
-        document.querySelectorAll('[data-demo-video]').forEach(function (v) {
-          try { v.pause(); } catch (e) {}
-        });
+      document.querySelectorAll('.demo-pane:not(.active) video').forEach(function (v) {
+        try { v.pause(); } catch (e) {}
+      });
+      var activePane = document.getElementById('demo-pane-' + target);
+      if (activePane) {
+        var activeCarousel = activePane.querySelector('[data-demo-carousel]');
+        if (activeCarousel) {
+          var activeDot = activeCarousel.querySelector('.demo-carousel-dot.active');
+          var activeIdx = activeDot ? Array.prototype.indexOf.call(activeCarousel.querySelectorAll('.demo-carousel-dot'), activeDot) : 0;
+          var activeSlide = activeCarousel.querySelectorAll('.demo-slide')[activeIdx];
+          if (activeSlide) {
+            activeSlide.querySelectorAll('video').forEach(function (v) {
+              var p = v.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            });
+          }
+        }
       }
     });
   });
@@ -296,19 +309,21 @@ document.querySelectorAll('.bench-row td:first-child').forEach(function (td) {
     update();
   });
 
-  /* When user switches main tabs back to Video, resume current slide */
+  /* When user switches main tabs, resume current slide in the active pane */
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      if (tab.getAttribute('data-demo-tab') === 'video') {
-        document.querySelectorAll('[data-demo-carousel]').forEach(function (c) {
-          var current = c.querySelector('.demo-carousel-dot.active');
-          var idx = current ? Array.prototype.indexOf.call(c.querySelectorAll('.demo-carousel-dot'), current) : 0;
-          var slide = c.querySelectorAll('.demo-slide')[idx];
-          if (!slide) return;
-          slide.querySelectorAll('video').forEach(function (v) {
-            var p = v.play();
-            if (p && typeof p.catch === 'function') p.catch(function () {});
-          });
+      var target = tab.getAttribute('data-demo-tab');
+      var activePane = document.getElementById('demo-pane-' + target);
+      if (!activePane) return;
+      var activeCarousel = activePane.querySelector('[data-demo-carousel]');
+      if (activeCarousel) {
+        var current = activeCarousel.querySelector('.demo-carousel-dot.active');
+        var idx = current ? Array.prototype.indexOf.call(activeCarousel.querySelectorAll('.demo-carousel-dot'), current) : 0;
+        var slide = activeCarousel.querySelectorAll('.demo-slide')[idx];
+        if (!slide) return;
+        slide.querySelectorAll('video').forEach(function (v) {
+          var p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
         });
       }
     });
